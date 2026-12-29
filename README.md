@@ -7,9 +7,8 @@ It is a port of [CHIRP](https://chirpmyradio.com)'s UV-5G Mini driver (`baofeng_
 Java, with the Bluetooth layer of [H9 OPS](https://github.com/Deadly447/H9-OPS). Files are CHIRP `.img` files in
 both directions: an image saved here opens in CHIRP as a Baofeng UV-5G Mini, and CHIRP's open here.
 
-**Status: 0.2.0, test build.** The Bluetooth link and the radio's hello were checked on a radio (it answers
-`06` on FFE1). Reading and writing a whole radio have been tested against a simulated radio and CHIRP's own output,
-not yet on a radio. Read first, keep the backup, and check after writing.
+**Status: 0.2.0, working.** Reading, writing and CSV import have been tried on a UV-5G Mini on firmware V0.05
+(2026-12-28). Read first and keep the backup before writing.
 
 ## What it does
 
