@@ -1,0 +1,1250 @@
+{
+ "source": "CHIRP baofeng_uv17Pro.py, class UV5GMini",
+ "settings": [
+  {
+   "group": "Basic Settings",
+   "key": "settings.squelch",
+   "label": "Squelch",
+   "doc": "Sets how strong a received signal must be before the speaker unmutes. 0 leaves the squelch open so you hear noise all the time, higher values reject more weak signals and noise. Raise this value if the speaker keeps unmuting on interference, lower it if distant stations are being cut off. Off is level 0.",
+   "kind": "list",
+   "offset": 32832,
+   "options": [
+    "Off",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.tot",
+   "label": "Timeout Timer",
+   "doc": "Limits how long a single transmission may last. When the time runs out the radio stops transmitting until PTT is released, which prevents overheating and stops a stuck PTT from blocking the channel for everyone else. Off places no limit on the length of a transmission.",
+   "kind": "list",
+   "offset": 32837,
+   "options": [
+    "Off",
+    "15 sec",
+    "30 sec",
+    "45 sec",
+    "60 sec",
+    "75 sec",
+    "90 sec",
+    "105 sec",
+    "120 sec",
+    "135 sec",
+    "150 sec",
+    "165 sec",
+    "180 sec"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.dualstandby",
+   "label": "Dual Watch",
+   "doc": "Periodically checks both the A and B displayed frequencies. When either receives a signal, the radio stays on it until that signal disappears.",
+   "kind": "list",
+   "offset": 32836,
+   "options": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.powerondistype",
+   "label": "Power On Display Type",
+   "doc": "Chooses the startup display, such as a logo or the battery voltage.",
+   "kind": "list",
+   "offset": 32860,
+   "options": [
+    "LOGO",
+    "BATT voltage"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.voice",
+   "label": "Voice Prompt",
+   "doc": "Selects the language of the menus and the spoken voice prompts.",
+   "kind": "list",
+   "offset": 32840,
+   "options": [
+    "English",
+    "Chinese"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.voicesw",
+   "label": "Enable Voice",
+   "doc": "Announces the channel number and other operations out loud as you use the radio. It can be intrusive in quiet surroundings.",
+   "kind": "bool",
+   "offset": 32839
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.backlight",
+   "label": "Backlight Timer",
+   "doc": "Sets how many seconds the display backlight remains on after a key press or radio activity. Always On keeps it lit all the time.",
+   "kind": "list",
+   "offset": 32835,
+   "options": [
+    "Always On",
+    "5 sec",
+    "10 sec",
+    "15 sec",
+    "20 sec"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.autolock",
+   "label": "Key Auto Lock",
+   "doc": "Automatically locks the keypad to prevent accidental changes. When it is off, the keypad can still be locked by hand.",
+   "kind": "bool",
+   "offset": 32848
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.beep",
+   "label": "Beep",
+   "doc": "Sounds a short confirmation tone as you operate the radio. Turn it off when the radio has to be used discreetly.",
+   "kind": "list",
+   "offset": 32838,
+   "options": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.roger",
+   "label": "Roger",
+   "doc": "Sends a short tone at the end of each transmission so other stations can hear that you released PTT.",
+   "kind": "bool",
+   "offset": 32855
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.chadistype",
+   "label": "Channel A display type",
+   "doc": "In channel mode, chooses whether display line A shows the memory channel number, its programmed name, or its frequency.",
+   "kind": "list",
+   "offset": 32845,
+   "options": [
+    "Name",
+    "Frequency",
+    "Channel Number"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.chbdistype",
+   "label": "Channel B display type",
+   "doc": "In channel mode, chooses whether display line B shows the memory channel number, its programmed name, or its frequency.",
+   "kind": "list",
+   "offset": 32846,
+   "options": [
+    "Name",
+    "Frequency",
+    "Channel Number"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.savemode",
+   "label": "Save Mode",
+   "doc": "Cuts standby power consumption by switching the receiver off and on in a repeating cycle once no signal has been received for a few seconds. It considerably extends battery life, at the cost of occasionally clipping the first moment of an incoming transmission.",
+   "kind": "list",
+   "offset": 32833,
+   "options": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.totalarm",
+   "label": "Timeout Timer Alarm",
+   "doc": "Warns you the selected number of seconds before the time-out timer ends a transmission. Off turns the warning off.",
+   "kind": "list",
+   "offset": 32872,
+   "options": [
+    "Off",
+    "1 sec",
+    "2 sec",
+    "3 sec",
+    "4 sec",
+    "5 sec",
+    "6 sec",
+    "7 sec",
+    "8 sec",
+    "9 sec",
+    "10 sec"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.tone",
+   "label": "Pilot Tone",
+   "doc": "Selects the tone-burst frequency sent for repeater access.",
+   "kind": "list",
+   "offset": 32861,
+   "options": [
+    "1000 Hz",
+    "1450 Hz",
+    "1750 Hz",
+    "2100 Hz"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.sidetone",
+   "label": "Side Tone",
+   "doc": "Chooses which transmitted DTMF tones are also heard through the radio speaker. Off mutes all; KB Side Tone sounds manually keyed tones; ANI Side Tone sounds automatic ANI/PTT-ID tones; KB + ANI Side Tone sounds both.",
+   "kind": "list",
+   "offset": 32841,
+   "options": [
+    "Off",
+    "KB Side Tone",
+    "ANI Side Tone",
+    "KB + ANI Side Tone"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.tailclear",
+   "label": "Tail Clear",
+   "doc": "Transmits a special end-of-transmission signal intended to reduce the squelch burst heard by another compatible handheld.",
+   "kind": "bool",
+   "offset": 32852
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.scanmode",
+   "label": "Scan Mode",
+   "doc": "Controls what scanning does after finding a signal. Time resumes after a preset time, Carrier resumes after the signal disappears, and Search stops scanning on the detected frequency or channel.",
+   "kind": "list",
+   "offset": 32842,
+   "options": [
+    "Time",
+    "Carrier",
+    "Search"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.alarmmode",
+   "label": "Alarm Mode",
+   "doc": "Chooses what the emergency alarm does. Local sounds the alarm on this radio only, Send Tone transmits a repeating alarm tone, and Send Code transmits the digits 119 followed by the ANI code.",
+   "kind": "list",
+   "offset": 32849,
+   "options": [
+    "Local",
+    "Send Tone",
+    "Send Code"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.alarmtone",
+   "label": "Sound Alarm",
+   "doc": "Enables or disables the alarm sound. Off keeps the alarm silent on this radio's own speaker.",
+   "kind": "bool",
+   "offset": 32850
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.keylock",
+   "label": "Key Lock",
+   "doc": "Sets the current keypad-lock state. Hold the * key on the radio to lock or unlock the keypad.",
+   "kind": "bool",
+   "offset": 32859
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.menuquittime",
+   "label": "Menu Quit Timer",
+   "doc": "Sets how long the menu stays open without a key press before the radio leaves it.",
+   "kind": "list",
+   "offset": 32865,
+   "options": [
+    "5 sec",
+    "10 sec",
+    "15 sec",
+    "20 sec",
+    "25 sec",
+    "30 sec",
+    "35 sec",
+    "40 sec",
+    "45 sec",
+    "50 sec",
+    "60 sec"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.pttdly",
+   "label": "Send ID Delay",
+   "doc": "Delays transmission of the automatic ANI/PTT-ID code after PTT is pressed, allowing the receiving path time to open before the code is sent.",
+   "kind": "list",
+   "offset": 32844,
+   "options": [
+    "100 ms",
+    "200 ms",
+    "300 ms",
+    "400 ms",
+    "500 ms",
+    "600 ms",
+    "700 ms",
+    "800 ms",
+    "900 ms",
+    "1000 ms",
+    "1100 ms",
+    "1200 ms",
+    "1300 ms",
+    "1400 ms",
+    "1500 ms",
+    "1600 ms",
+    "1700 ms",
+    "1800 ms",
+    "1900 ms",
+    "2000 ms",
+    "2100 ms",
+    "2200 ms",
+    "2300 ms",
+    "2400 ms",
+    "2500 ms",
+    "2600 ms",
+    "2700 ms",
+    "2800 ms",
+    "2900 ms",
+    "3000 ms"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.ctsdcsscantype",
+   "label": "QT Save Mode",
+   "doc": "Chooses where a CTCSS or DCS code found by scanning in Frequency (VFO) mode is saved: Both saves it as the receive and transmit code, RX only as the receive code, and TX only as the transmit code.",
+   "kind": "list",
+   "offset": 32875,
+   "options": [
+    "Both",
+    "RX",
+    "TX"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.key1short",
+   "label": "Skey1 Short",
+   "doc": "Chooses what a short press of side key 1 does.",
+   "kind": "skey",
+   "offset": 32882,
+   "codes": {
+    "FM Radio": 7,
+    "Scan": 28,
+    "Search": 29,
+    "VOX": 45
+   }
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.chaworkmode",
+   "label": "Channel A work mode",
+   "doc": "Selects Frequency (VFO) mode for direct tuning or Channel (MR) mode for programmed memories on display A.",
+   "kind": "list",
+   "offset": 32858,
+   "options": [
+    "Frequency",
+    "Channel"
+   ],
+   "lsb": 0,
+   "bits": 4
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.chbworkmode",
+   "label": "Channel B work mode",
+   "doc": "Selects Frequency (VFO) mode for direct tuning or Channel (MR) mode for programmed memories on display B.",
+   "kind": "list",
+   "offset": 32858,
+   "options": [
+    "Frequency",
+    "Channel"
+   ],
+   "lsb": 4,
+   "bits": 4
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.rpttailclear",
+   "label": "Rpt Tail Clear",
+   "doc": "Selects the squelch-tail elimination setting used for communication through a compatible repeater. Use 0 ms when the repeater does not support this feature.",
+   "kind": "list",
+   "offset": 32853,
+   "options": [
+    "0 ms",
+    "100 ms",
+    "200 ms",
+    "300 ms",
+    "400 ms",
+    "500 ms",
+    "600 ms",
+    "700 ms",
+    "800 ms",
+    "900 ms",
+    "1000 ms"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.rpttaildet",
+   "label": "Rpt Tail Delay",
+   "doc": "Sets the delay before repeater squelch-tail elimination is applied. Match this timing to the repeater; use 0 ms when the feature is not required.",
+   "kind": "list",
+   "offset": 32854,
+   "options": [
+    "0 ms",
+    "100 ms",
+    "200 ms",
+    "300 ms",
+    "400 ms",
+    "500 ms",
+    "600 ms",
+    "700 ms",
+    "800 ms",
+    "900 ms",
+    "1000 ms"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.rstmenu",
+   "label": "Enable Menu Rst",
+   "doc": "Controls whether the radio's front-panel RESET menu is available. This does not reset the radio by itself.",
+   "kind": "bool",
+   "offset": 32887
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.voxsw",
+   "label": "Vox Switch",
+   "doc": "Voice operated transmit. The radio starts transmitting when you speak towards the microphone, so hands-free conversation is possible without pressing PTT.",
+   "kind": "bool",
+   "offset": 32890
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.vox",
+   "label": "Vox Level",
+   "doc": "Sets the VOX sensitivity. Too sensitive a setting keys the transmitter on the noise around the radio, too insensitive a setting fails to pick up your voice.",
+   "kind": "list",
+   "offset": 32834,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.voxdlytime",
+   "label": "Vox Delay Time",
+   "doc": "How long the transmitter stays keyed after you stop speaking. A longer delay avoids dropping the transmission during natural pauses in speech.",
+   "kind": "list",
+   "offset": 32864,
+   "options": [
+    "500 ms",
+    "600 ms",
+    "700 ms",
+    "800 ms",
+    "900 ms",
+    "1000 ms",
+    "1100 ms",
+    "1200 ms",
+    "1300 ms",
+    "1400 ms",
+    "1500 ms",
+    "1600 ms",
+    "1700 ms",
+    "1800 ms",
+    "1900 ms",
+    "2000 ms"
+   ]
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.bluetooth",
+   "label": "Bluetooth",
+   "doc": "Turns on Bluetooth so that the radio can be programmed wirelessly from a phone app.",
+   "kind": "bool",
+   "offset": 32866
+  },
+  {
+   "group": "Basic Settings",
+   "key": "settings.fmenable",
+   "label": "Disable FM radio",
+   "doc": "Blocks use of the broadcast FM radio receiver. When it is off, the FM radio can be used as normal.",
+   "kind": "bool",
+   "offset": 32857
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.freq",
+   "label": "Frequency",
+   "doc": "Sets the receive frequency shown on display line A in Frequency (VFO) mode.",
+   "kind": "vfofreq",
+   "offset": 32768,
+   "len": 8
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.sftd",
+   "label": "Shift",
+   "doc": "Sets VFO A's repeater shift direction. + transmits above the receive frequency, - transmits below it, and Off uses the same frequency for transmit and receive.",
+   "kind": "list",
+   "offset": 32782,
+   "options": [
+    "Off",
+    "+",
+    "-"
+   ],
+   "lsb": 5,
+   "bits": 3
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.offset",
+   "label": "Offset (0.0-999.999)",
+   "doc": "Sets the difference in MHz between VFO A's receive and transmit frequencies. The Shift setting determines whether this offset is added or subtracted.",
+   "kind": "vfooff",
+   "offset": 32788,
+   "len": 6
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.lowpower",
+   "label": "Power",
+   "doc": "Selects VFO A's transmitter power. Use the lowest power that provides reliable communication.",
+   "kind": "list",
+   "offset": 32784,
+   "options": [
+    "High",
+    "Low"
+   ]
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.wide",
+   "label": "Bandwidth",
+   "doc": "Selects wide or narrow FM for VFO A. Use Narrow where required by the channel plan to reduce interference to adjacent channels.",
+   "kind": "list",
+   "offset": 32785,
+   "options": [
+    "Wide",
+    "Narrow"
+   ],
+   "lsb": 6,
+   "bits": 1
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.scode",
+   "label": "Signal Code",
+   "doc": "Selects which of the 20 programmed DTMF PTT-ID codes VFO A uses. Edit the code itself under DTMF Encode Settings.",
+   "kind": "list",
+   "offset": 32782,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lsb": 0,
+   "bits": 5
+  },
+  {
+   "group": "VFO A",
+   "key": "vfo.a.step",
+   "label": "Tuning Step",
+   "doc": "Sets how far VFO A moves for each tuning step and while scanning in Frequency mode. Choose the spacing used by the frequencies you intend to tune.",
+   "kind": "list",
+   "offset": 32787,
+   "options": [
+    "2.5",
+    "5.0",
+    "6.25",
+    "10.0",
+    "12.5",
+    "20.0",
+    "25.0",
+    "50.0"
+   ]
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.freq",
+   "label": "Frequency",
+   "doc": "Sets the receive frequency shown on display line B in Frequency (VFO) mode.",
+   "kind": "vfofreq",
+   "offset": 32800,
+   "len": 8
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.sftd",
+   "label": "Shift",
+   "doc": "Sets VFO B's repeater shift direction. + transmits above the receive frequency, - transmits below it, and Off uses the same frequency for transmit and receive.",
+   "kind": "list",
+   "offset": 32814,
+   "options": [
+    "Off",
+    "+",
+    "-"
+   ],
+   "lsb": 5,
+   "bits": 3
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.offset",
+   "label": "Offset (0.0-999.999)",
+   "doc": "Sets the difference in MHz between VFO B's receive and transmit frequencies. The Shift setting determines whether this offset is added or subtracted.",
+   "kind": "vfooff",
+   "offset": 32820,
+   "len": 6
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.lowpower",
+   "label": "Power",
+   "doc": "Selects VFO B's transmitter power. Use the lowest power that provides reliable communication.",
+   "kind": "list",
+   "offset": 32816,
+   "options": [
+    "High",
+    "Low"
+   ]
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.wide",
+   "label": "Bandwidth",
+   "doc": "Selects wide or narrow FM for VFO B. Use Narrow where required by the channel plan to reduce interference to adjacent channels.",
+   "kind": "list",
+   "offset": 32817,
+   "options": [
+    "Wide",
+    "Narrow"
+   ],
+   "lsb": 6,
+   "bits": 1
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.scode",
+   "label": "Signal Code",
+   "doc": "Selects which of the 20 programmed DTMF PTT-ID codes VFO B uses. Edit the code itself under DTMF Encode Settings.",
+   "kind": "list",
+   "offset": 32814,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lsb": 0,
+   "bits": 5
+  },
+  {
+   "group": "VFO B",
+   "key": "vfo.b.step",
+   "label": "Tuning Step",
+   "doc": "Sets how far VFO B moves for each tuning step and while scanning in Frequency mode. Choose the spacing used by the frequencies you intend to tune.",
+   "kind": "list",
+   "offset": 32819,
+   "options": [
+    "2.5",
+    "5.0",
+    "6.25",
+    "10.0",
+    "12.5",
+    "20.0",
+    "25.0",
+    "50.0"
+   ]
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/0.code",
+   "label": "Signal Code 1",
+   "doc": "Programs DTMF code 1. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 32928,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/0.name",
+   "label": "Signal Code 1 Name",
+   "doc": "Sets the call name for DTMF code 1, up to 10 characters long.",
+   "kind": "name",
+   "offset": 32933,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/1.code",
+   "label": "Signal Code 2",
+   "doc": "Programs DTMF code 2. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 32944,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/1.name",
+   "label": "Signal Code 2 Name",
+   "doc": "Sets the call name for DTMF code 2, up to 10 characters long.",
+   "kind": "name",
+   "offset": 32949,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/2.code",
+   "label": "Signal Code 3",
+   "doc": "Programs DTMF code 3. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 32960,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/2.name",
+   "label": "Signal Code 3 Name",
+   "doc": "Sets the call name for DTMF code 3, up to 10 characters long.",
+   "kind": "name",
+   "offset": 32965,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/3.code",
+   "label": "Signal Code 4",
+   "doc": "Programs DTMF code 4. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 32976,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/3.name",
+   "label": "Signal Code 4 Name",
+   "doc": "Sets the call name for DTMF code 4, up to 10 characters long.",
+   "kind": "name",
+   "offset": 32981,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/4.code",
+   "label": "Signal Code 5",
+   "doc": "Programs DTMF code 5. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 32992,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/4.name",
+   "label": "Signal Code 5 Name",
+   "doc": "Sets the call name for DTMF code 5, up to 10 characters long.",
+   "kind": "name",
+   "offset": 32997,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/5.code",
+   "label": "Signal Code 6",
+   "doc": "Programs DTMF code 6. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33008,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/5.name",
+   "label": "Signal Code 6 Name",
+   "doc": "Sets the call name for DTMF code 6, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33013,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/6.code",
+   "label": "Signal Code 7",
+   "doc": "Programs DTMF code 7. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33024,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/6.name",
+   "label": "Signal Code 7 Name",
+   "doc": "Sets the call name for DTMF code 7, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33029,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/7.code",
+   "label": "Signal Code 8",
+   "doc": "Programs DTMF code 8. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33040,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/7.name",
+   "label": "Signal Code 8 Name",
+   "doc": "Sets the call name for DTMF code 8, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33045,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/8.code",
+   "label": "Signal Code 9",
+   "doc": "Programs DTMF code 9. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33056,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/8.name",
+   "label": "Signal Code 9 Name",
+   "doc": "Sets the call name for DTMF code 9, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33061,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/9.code",
+   "label": "Signal Code 10",
+   "doc": "Programs DTMF code 10. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33072,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/9.name",
+   "label": "Signal Code 10 Name",
+   "doc": "Sets the call name for DTMF code 10, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33077,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/10.code",
+   "label": "Signal Code 11",
+   "doc": "Programs DTMF code 11. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33088,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/10.name",
+   "label": "Signal Code 11 Name",
+   "doc": "Sets the call name for DTMF code 11, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33093,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/11.code",
+   "label": "Signal Code 12",
+   "doc": "Programs DTMF code 12. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33104,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/11.name",
+   "label": "Signal Code 12 Name",
+   "doc": "Sets the call name for DTMF code 12, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33109,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/12.code",
+   "label": "Signal Code 13",
+   "doc": "Programs DTMF code 13. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33120,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/12.name",
+   "label": "Signal Code 13 Name",
+   "doc": "Sets the call name for DTMF code 13, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33125,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/13.code",
+   "label": "Signal Code 14",
+   "doc": "Programs DTMF code 14. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33136,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/13.name",
+   "label": "Signal Code 14 Name",
+   "doc": "Sets the call name for DTMF code 14, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33141,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/14.code",
+   "label": "Signal Code 15",
+   "doc": "Programs DTMF code 15. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33152,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/14.name",
+   "label": "Signal Code 15 Name",
+   "doc": "Sets the call name for DTMF code 15, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33157,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/15.code",
+   "label": "Signal Code 16",
+   "doc": "Programs DTMF code 16. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33168,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/15.name",
+   "label": "Signal Code 16 Name",
+   "doc": "Sets the call name for DTMF code 16, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33173,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/16.code",
+   "label": "Signal Code 17",
+   "doc": "Programs DTMF code 17. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33184,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/16.name",
+   "label": "Signal Code 17 Name",
+   "doc": "Sets the call name for DTMF code 17, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33189,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/17.code",
+   "label": "Signal Code 18",
+   "doc": "Programs DTMF code 18. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33200,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/17.name",
+   "label": "Signal Code 18 Name",
+   "doc": "Sets the call name for DTMF code 18, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33205,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/18.code",
+   "label": "Signal Code 19",
+   "doc": "Programs DTMF code 19. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33216,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/18.name",
+   "label": "Signal Code 19 Name",
+   "doc": "Sets the call name for DTMF code 19, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33221,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/19.code",
+   "label": "Signal Code 20",
+   "doc": "Programs DTMF code 20. A channel or VFO can select this code as its PTT-ID and send it when PTT is pressed, released, or both. Use at most 3 digits.",
+   "kind": "dtmf",
+   "offset": 33232,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "pttid/19.name",
+   "label": "Signal Code 20 Name",
+   "doc": "Sets the call name for DTMF code 20, up to 10 characters long.",
+   "kind": "name",
+   "offset": 33237,
+   "len": 10,
+   "max": 10
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "ani.code",
+   "label": "ANI Code",
+   "doc": "Programs the radio's numeric Automatic Number Identification code. ANI is a DTMF PTT-ID that can identify this radio to a dispatcher or other compatible equipment.",
+   "kind": "dtmf",
+   "offset": 32896,
+   "len": 5,
+   "max": 5
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "ani.dtmfon",
+   "label": "DTMF Speed (on)",
+   "doc": "Sets how long each DTMF tone is transmitted. Increase this if the receiving system does not reliably decode the digits.",
+   "kind": "list",
+   "offset": 32903,
+   "options": [
+    "50 ms",
+    "100 ms",
+    "200 ms",
+    "300 ms",
+    "400 ms",
+    "500 ms"
+   ]
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "ani.dtmfoff",
+   "label": "DTMF Speed (off)",
+   "doc": "Sets the silent gap between transmitted DTMF tones. Increase this if the receiving system cannot separate adjacent digits.",
+   "kind": "list",
+   "offset": 32904,
+   "options": [
+    "50 ms",
+    "100 ms",
+    "200 ms",
+    "300 ms",
+    "400 ms",
+    "500 ms"
+   ]
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "ani.aniid",
+   "label": "When to send ANI ID",
+   "doc": "Controls when the ANI code is sent: BOT when PTT is pressed, EOT when PTT is released, Both at both times, or Off.",
+   "kind": "list",
+   "offset": 32902,
+   "options": [
+    "Off",
+    "BOT",
+    "EOT",
+    "Both"
+   ],
+   "lsb": 0,
+   "bits": 2
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "settings.hangup",
+   "label": "Hang-up time",
+   "doc": "Sets how long the DTMF decoder remains active after a valid code before returning to its normal state.",
+   "kind": "list",
+   "offset": 32889,
+   "options": [
+    "3 s",
+    "4 s",
+    "5 s",
+    "6 s",
+    "7 s",
+    "8 s",
+    "9 s",
+    "10 s"
+   ]
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "ani.separatecode",
+   "label": "Separate Code",
+   "doc": "Selects the special DTMF digit interpreted as a separator by the decoder.",
+   "kind": "list",
+   "offset": 32905,
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "*",
+    "#"
+   ]
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "ani.groupcallcode",
+   "label": "Group Call Code",
+   "doc": "Selects the special DTMF digit interpreted as a group-call wildcard by the decoder. Off assigns no group-call digit.",
+   "kind": "list",
+   "offset": 32906,
+   "options": [
+    "Off",
+    "A",
+    "B",
+    "C",
+    "D",
+    "*",
+    "#"
+   ]
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "upcode.code",
+   "label": "Up Code",
+   "doc": "Programs the DTMF code sent at the beginning of a transmission (BOT).",
+   "kind": "dtmf",
+   "offset": 33280,
+   "len": 16,
+   "max": 16
+  },
+  {
+   "group": "DTMF Encode Settings",
+   "key": "downcode.code",
+   "label": "Down Code",
+   "doc": "Programs the DTMF code sent at the end of a transmission (EOT).",
+   "kind": "dtmf",
+   "offset": 33296,
+   "len": 16,
+   "max": 16
+  }
+ ]
+}

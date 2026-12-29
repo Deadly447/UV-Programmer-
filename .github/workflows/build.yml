@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Builds and tests every push and uploads the APK as a workflow artifact. Nothing is published as a release:
+# that waits until builds have been tried on a radio.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions pinned to exact commits (tag in the comment), as in H9 OPS.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c   # v6.4.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880   # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Test and build
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      # The app must never be able to reach the internet.
+      - name: Check there is no internet permission
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          apk=$(ls app/build/outputs/apk/debug/*.apk)
+          "$AAPT2" dump permissions "$apk" | tee permissions.txt
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::the APK has the INTERNET permission"; exit 1
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: 5G-Mini-Programmer-apk
+          path: app/build/outputs/apk/debug/*.apk

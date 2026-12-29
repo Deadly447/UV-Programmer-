@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108dp adaptive-icon foreground: "5G" in the corner brackets of the radio card (H9 OPS style) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFB000" android:strokeWidth="3.5" android:fillColor="#00000000"
+        android:strokeLineCap="square"
+        android:pathData="M30,38V30H38M78,38V30H70M30,70V78H38M78,70V78H70" />
+    <!-- 5 -->
+    <path android:strokeColor="#FFEDEDED" android:strokeWidth="5" android:fillColor="#00000000"
+        android:strokeLineCap="square" android:strokeLineJoin="miter"
+        android:pathData="M50,42H38V53H44a6.5,6.5 0,1 1,0 13H38" />
+    <!-- G -->
+    <path android:strokeColor="#FFEDEDED" android:strokeWidth="5" android:fillColor="#00000000"
+        android:strokeLineCap="square" android:strokeLineJoin="miter"
+        android:pathData="M70,45a8,8 0,0 0,-14 5V58a8,8 0,0 0,16 0V55H64" />
+</vector>

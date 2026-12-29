@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.deadly447.g5prog'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.deadly447.g5prog'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    // Release signing comes from environment variables (see README):
+    // G5_KEYSTORE (path), G5_KEYSTORE_PASSWORD, G5_KEY_ALIAS, G5_KEY_PASSWORD.
+    // Without them the release build is signed with the debug key.
+    signingConfigs {
+        own {
+            def ks = System.getenv('G5_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('G5_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('G5_KEY_ALIAS')
+                keyPassword System.getenv('G5_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('G5_KEYSTORE') ? signingConfigs.own : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// No libraries: the app uses only the Android framework. Tests use the real org.json (Android's is a stub
+// on the PC).
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
+}
