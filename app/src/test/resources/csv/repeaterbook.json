@@ -1,0 +1,30 @@
+{
+ "placed": [
+  {
+   "location": 0,
+   "channel": 31
+  },
+  {
+   "location": 1,
+   "channel": 32
+  },
+  {
+   "location": 2,
+   "channel": 33
+  },
+  {
+   "location": 3,
+   "channel": 34
+  },
+  {
+   "location": 4,
+   "channel": 35
+  }
+ ],
+ "refused": [
+  {
+   "location": 5,
+   "reason": "Frequency 224.560000 is out of supported ranges 108-135.999999MHz, 136-174MHz, 350-390MHz, 400-480MHz, 480-520MHz"
+  }
+ ]
+}

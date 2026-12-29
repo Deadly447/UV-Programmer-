@@ -1,0 +1,206 @@
+{
+ "placed": [
+  {
+   "location": 0,
+   "channel": 31
+  },
+  {
+   "location": 1,
+   "channel": 32
+  },
+  {
+   "location": 2,
+   "channel": 33
+  },
+  {
+   "location": 3,
+   "channel": 34
+  },
+  {
+   "location": 4,
+   "channel": 35
+  },
+  {
+   "location": 5,
+   "channel": 36
+  },
+  {
+   "location": 6,
+   "channel": 37
+  },
+  {
+   "location": 7,
+   "channel": 38
+  },
+  {
+   "location": 8,
+   "channel": 39
+  },
+  {
+   "location": 9,
+   "channel": 40
+  },
+  {
+   "location": 10,
+   "channel": 41
+  },
+  {
+   "location": 11,
+   "channel": 42
+  },
+  {
+   "location": 14,
+   "channel": 43
+  },
+  {
+   "location": 15,
+   "channel": 44
+  },
+  {
+   "location": 16,
+   "channel": 45
+  },
+  {
+   "location": 18,
+   "channel": 46
+  },
+  {
+   "location": 19,
+   "channel": 47
+  },
+  {
+   "location": 22,
+   "channel": 48
+  },
+  {
+   "location": 23,
+   "channel": 49
+  },
+  {
+   "location": 24,
+   "channel": 50
+  },
+  {
+   "location": 25,
+   "channel": 51
+  },
+  {
+   "location": 26,
+   "channel": 52
+  },
+  {
+   "location": 27,
+   "channel": 53
+  },
+  {
+   "location": 28,
+   "channel": 54
+  },
+  {
+   "location": 40,
+   "channel": 55
+  },
+  {
+   "location": 48,
+   "channel": 56
+  },
+  {
+   "location": 49,
+   "channel": 57
+  },
+  {
+   "location": 50,
+   "channel": 58
+  },
+  {
+   "location": 51,
+   "channel": 59
+  },
+  {
+   "location": 52,
+   "channel": 60
+  },
+  {
+   "location": 53,
+   "channel": 61
+  },
+  {
+   "location": 54,
+   "channel": 62
+  },
+  {
+   "location": 55,
+   "channel": 63
+  },
+  {
+   "location": 58,
+   "channel": 64
+  },
+  {
+   "location": 59,
+   "channel": 65
+  },
+  {
+   "location": 60,
+   "channel": 66
+  },
+  {
+   "location": 200,
+   "channel": 67
+  }
+ ],
+ "refused": [
+  {
+   "location": 12,
+   "reason": "Cross tone mode Tone-> not supported"
+  },
+  {
+   "location": 13,
+   "reason": "Tone mode DTCS-R not supported"
+  },
+  {
+   "location": 17,
+   "reason": "Mode NAM not supported"
+  },
+  {
+   "location": 20,
+   "reason": "Destination radio does not support D-STAR"
+  },
+  {
+   "location": 21,
+   "reason": "Mode USB not supported"
+  },
+  {
+   "location": 29,
+   "reason": "Frequency 10.000000 is out of supported ranges 108-135.999999MHz, 136-174MHz, 350-390MHz, 400-480MHz, 480-520MHz"
+  },
+  {
+   "location": 30,
+   "reason": "Tx freq 196.520000 is out of supported range"
+  },
+  {
+   "location": 31,
+   "reason": "Unable to find a supported tuning step for 146.520100"
+  },
+  {
+   "location": 32,
+   "reason": "Tuning step 100.00 not supported"
+  },
+  {
+   "location": 33,
+   "reason": "Tone 150.0 not supported"
+  },
+  {
+   "location": 34,
+   "reason": "DTCS Code 024 not supported"
+  },
+  {
+   "location": 56,
+   "reason": "Frequency 174.000000 is out of supported ranges 108-135.999999MHz, 136-174MHz, 350-390MHz, 400-480MHz, 480-520MHz"
+  },
+  {
+   "location": 57,
+   "reason": "Frequency 530.000000 is out of supported ranges 108-135.999999MHz, 136-174MHz, 350-390MHz, 400-480MHz, 480-520MHz"
+  }
+ ]
+}

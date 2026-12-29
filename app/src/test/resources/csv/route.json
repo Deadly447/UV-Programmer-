@@ -1,0 +1,81 @@
+{
+ "placed": [
+  {
+   "location": 1,
+   "channel": 31
+  },
+  {
+   "location": 2,
+   "channel": 32
+  },
+  {
+   "location": 3,
+   "channel": 33
+  },
+  {
+   "location": 4,
+   "channel": 34
+  },
+  {
+   "location": 5,
+   "channel": 35
+  },
+  {
+   "location": 6,
+   "channel": 36
+  },
+  {
+   "location": 7,
+   "channel": 37
+  },
+  {
+   "location": 8,
+   "channel": 38
+  },
+  {
+   "location": 9,
+   "channel": 39
+  },
+  {
+   "location": 10,
+   "channel": 40
+  },
+  {
+   "location": 11,
+   "channel": 41
+  },
+  {
+   "location": 12,
+   "channel": 42
+  },
+  {
+   "location": 13,
+   "channel": 43
+  },
+  {
+   "location": 14,
+   "channel": 44
+  },
+  {
+   "location": 15,
+   "channel": 45
+  },
+  {
+   "location": 16,
+   "channel": 46
+  },
+  {
+   "location": 17,
+   "channel": 47
+  },
+  {
+   "location": 18,
+   "channel": 48
+  },
+  {
+   "location": 19,
+   "channel": 49
+  }
+ ],
+ "refused": []
+}

@@ -7,7 +7,7 @@ It is a port of [CHIRP](https://chirpmyradio.com)'s UV-5G Mini driver (`baofeng_
 Java, with the Bluetooth layer of [H9 OPS](https://github.com/Deadly447/H9-OPS). Files are CHIRP `.img` files in
 both directions: an image saved here opens in CHIRP as a Baofeng UV-5G Mini, and CHIRP's open here.
 
-**Status: 0.1.0, first test build.** The Bluetooth link and the radio's hello were checked on a radio (it answers
+**Status: 0.2.0, test build.** The Bluetooth link and the radio's hello were checked on a radio (it answers
 `06` on FFE1). Reading and writing a whole radio have been tested against a simulated radio and CHIRP's own output,
 not yet on a radio. Read first, keep the backup, and check after writing.
 
@@ -23,6 +23,12 @@ not yet on a radio. Read first, keep the backup, and check after writing.
   (`tools/gen_settings.py`).
 - **Write** the radio. Only a radio that answers the UV-5G Mini V0.05 hello (`PROGRAMGMRS5RMIU`) is written to.
 - **Open and save** CHIRP `.img` files; files for other radios are refused.
+- **Import channels from a CSV:** CHIRP's CSV export, RepeaterBook's CHIRP export, or any file with CHIRP's
+  column names. Every row goes into the next empty channel from 31 up; channels in use and the GMRS channels
+  1-30 are never changed. A preview shows where each row goes and why any row can't be imported, before
+  anything changes. Rows are read and checked as CHIRP imports them into this radio (power to the nearest of
+  High 5 W / Low 1 W, the radio's modes, tones, steps and bands). One difference: in a file without a Location
+  column CHIRP keeps only the last row; here every row is imported, in file order.
 - No internet permission. Nothing leaves the phone except over Bluetooth to the radio.
 
 ## What it can't do: transmit range
@@ -65,6 +71,8 @@ The tests (`app/src/test`) check the app against CHIRP itself:
 
 - every channel and setting of two images decodes as CHIRP decodes it;
 - making the same edits as CHIRP gives the same bytes, all 0x8240 of them;
+- importing five CSV files (CHIRP export, RepeaterBook, no Location, minimal, edge cases) gives the bytes CHIRP's
+  own import gives, and refuses the same rows (`tools/chirp_csv_golden.py`);
 - a full read and write against a simulated radio built from CHIRP's clone code, including the 128-byte blocks and
   the FF padding, and refusing a radio that doesn't answer the V0.05 hello.
 
@@ -74,4 +82,4 @@ The test data is made with CHIRP: `tools/chirp_make_test_image.py` and `tools/ch
 
 GPL-3.0 (see LICENSE). The protocol, memory layout and settings come from CHIRP's `baofeng_uv17Pro.py`
 (copyright Sander van der Wel and contributors, GPL-2.0-or-later). The test image `Baofeng_UV-5G_Mini.img` is
-from CHIRP's tests. The Bluetooth layer is from H9 OPS.
+from CHIRP's tests. The Bluetooth layer, the CSV reader and the CSV test files are from H9 OPS.

@@ -1,0 +1,17 @@
+{
+ "placed": [
+  {
+   "location": 1,
+   "channel": 31
+  },
+  {
+   "location": 2,
+   "channel": 32
+  },
+  {
+   "location": 3,
+   "channel": 33
+  }
+ ],
+ "refused": []
+}

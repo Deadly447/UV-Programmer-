@@ -26,14 +26,17 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import io.github.deadly447.g5prog.core.Channel;
 import io.github.deadly447.g5prog.core.Clone;
+import io.github.deadly447.g5prog.core.CsvImport;
+import io.github.deadly447.g5prog.core.Tones;
 import io.github.deadly447.g5prog.core.Hex;
 import io.github.deadly447.g5prog.core.Image;
 import io.github.deadly447.g5prog.link.BleLink;
 
 /** Home: read and write the radio, open and save .img files, backups, radio info and the log. */
 public final class MainActivity extends Activity {
-    static final int OPEN = 1, SAVE = 2, PERMS = 3, EXPORT = 4;
+    static final int OPEN = 1, SAVE = 2, PERMS = 3, EXPORT = 4, CSV = 5;
     private final ExecutorService bg = Executors.newSingleThreadExecutor();
     private AppState st;
     private TextView status;
@@ -62,6 +65,7 @@ public final class MainActivity extends Activity {
         l.addView(Ui.label(this, "Files"));
         l.addView(Ui.button(this, "Open .img file (CHIRP)", v -> openFile()));
         l.addView(Ui.button(this, "Save .img file (CHIRP)", v -> saveFile()));
+        l.addView(Ui.button(this, "Import channels from CSV", v -> importCsv()));
         l.addView(Ui.button(this, "Backups", v -> showBackups()));
         l.addView(Ui.button(this, "Log", v -> showLog()));
 
@@ -266,6 +270,62 @@ public final class MainActivity extends Activity {
         startActivityForResult(i, SAVE);
     }
 
+    private void importCsv() {
+        if (!st.has()) {
+            Ui.info(this, "Nothing loaded", "Read the radio first: imported channels are added to what it holds.");
+            return;
+        }
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/csv", "text/comma-separated-values",
+                        "text/plain", "application/csv", "application/vnd.ms-excel", "application/octet-stream"});
+        startActivityForResult(i, CSV);
+    }
+
+    /** Shows where every row would go, and what can't be imported, before anything changes. */
+    private void previewCsv(String text, String fileName) {
+        CsvImport.Parsed parsed = CsvImport.parse(text);
+        CsvImport.Plan plan = CsvImport.plan(st.image, parsed);
+        StringBuilder s = new StringBuilder();
+        if (plan.placed.isEmpty()) s.append("Nothing in this file can be imported.\n");
+        else s.append(plan.placed.size()).append(" channel").append(plan.placed.size() == 1 ? "" : "s")
+                .append(" go into empty channels ").append(plan.placed.get(0).channel.number).append("-")
+                .append(plan.placed.get(plan.placed.size() - 1).channel.number)
+                .append(". Channels in use and the GMRS channels 1-30 aren't changed.\n\n");
+        for (CsvImport.Placed p : plan.placed) {
+            Channel c = p.channel;
+            String d = c.duplex();
+            String shift = d.equals("+") || d.equals("-") ? " " + d + Channel.mhz(Math.abs(c.txHz - c.rxHz))
+                    : d.equals("split") ? " TX " + Channel.mhz(c.txHz) : d.equals("off") ? " TX off" : "";
+            String tone = c.txTone == 0 && c.rxTone == 0 ? "" : " " + Tones.label(c.txTone)
+                    + (c.rxTone != c.txTone ? "/" + Tones.label(c.rxTone) : "");
+            s.append(String.format(Locale.US, "%03d  %s %s%s%s %s%n", c.number, Channel.mhz(c.rxHz), c.name, shift,
+                    tone, c.lowPower ? "Low" : "High"));
+        }
+        List<CsvImport.Problem> skipped = new ArrayList<>(plan.refused);
+        skipped.addAll(parsed.unreadable);
+        skipped.addAll(parsed.replaced);
+        if (!skipped.isEmpty()) {
+            s.append("\nNot imported (").append(skipped.size()).append("):\n");
+            for (CsvImport.Problem p : skipped) s.append("• ").append(p).append("\n");
+        }
+        TextView t = Ui.text(this, s.toString(), 12, Ui.TEXT);
+        t.setTypeface(android.graphics.Typeface.MONOSPACE);
+        t.setTextIsSelectable(true);
+        LinearLayout box = Ui.column(this, 16);
+        box.addView(t);
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle("Import " + fileName)
+                .setView(Ui.scroll(box)).setNegativeButton("Cancel", null);
+        if (!plan.placed.isEmpty()) b.setPositiveButton("Import " + plan.placed.size(), (d, w) -> {
+            CsvImport.apply(st.image, plan);
+            st.save();
+            st.trace.note("imported " + plan.placed.size() + " channels from " + fileName);
+            refresh();
+            Ui.info(this, "Imported", plan.placed.size() + " channels added to the image on the phone. "
+                    + "Check them under Channels, then Write to radio.");
+        });
+        b.show();
+    }
+
     private void showBackups() {
         List<File> f = st.backupList();
         if (f.isEmpty()) {
@@ -311,7 +371,8 @@ public final class MainActivity extends Activity {
             if (req == OPEN) {
                 byte[] b = AppState.readAll(getContentResolver().openInputStream(u));
                 Image img = Image.fromImg(b);
-                String name = u.getLastPathSegment() == null ? "file" : u.getLastPathSegment();
+                String name0 = u.getLastPathSegment() == null ? "file" : u.getLastPathSegment();
+                String name = name0.substring(name0.lastIndexOf('/') + 1);
                 Runnable load = () -> {
                     // edits are counted against the last read, if there was one
                     st.set(img, st.base, "Opened " + name);
@@ -322,6 +383,12 @@ public final class MainActivity extends Activity {
                             .setMessage("Opening the file replaces the image you're editing.")
                             .setPositiveButton("Open", (x, y) -> load.run()).setNegativeButton("Cancel", null).show();
                 } else load.run();
+            } else if (req == CSV) {
+                String text = new String(AppState.readAll(getContentResolver().openInputStream(u)),
+                        java.nio.charset.StandardCharsets.UTF_8);
+                String name = u.getLastPathSegment() == null ? "CSV" : u.getLastPathSegment();
+                int slash = name.lastIndexOf('/');
+                previewCsv(text, slash >= 0 ? name.substring(slash + 1) : name);
             } else if (req == SAVE || req == EXPORT) {
                 byte[] b = req == SAVE ? st.image.toImg() : Files.readAllBytes(exporting.toPath());
                 try (OutputStream out = getContentResolver().openOutputStream(u, "wt")) {
